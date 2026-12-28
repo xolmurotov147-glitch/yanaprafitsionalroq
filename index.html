@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Uzbekistan Grand RP</title>
+<style>
+:root{--lapis:#123a6b;--tile:#17a2a4;--sand:#d8b77a;--ivory:#f7f3e8}
+*{box-sizing:border-box;margin:0;user-select:none;-webkit-user-select:none}
+body{overflow:hidden;font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--ivory);touch-action:none}
+canvas{display:block}
+.panel{position:fixed;inset:0;margin:auto;width:min(90vw,340px);height:max-content;max-height:96vh;overflow:auto;background:var(--lapis);border:3px solid var(--tile);border-radius:160px 160px 12px 12px;padding:48px 22px 22px;display:grid;gap:10px;text-align:center;z-index:3}
+input,select,button{font:inherit;padding:10px;border-radius:8px;border:2px solid var(--tile);background:var(--ivory);color:var(--lapis)}
+input{user-select:text;-webkit-user-select:text}
+button{background:var(--tile);color:#fff;cursor:pointer;touch-action:none}
+[hidden]{display:none!important}
+#info{position:fixed;top:8px;left:8px;background:#123a6bcc;padding:6px 10px;border-radius:8px}
+#menuBtn{position:fixed;top:8px;right:8px}
+#chat{position:fixed;top:52px;left:8px;width:min(60vw,320px)}
+#log{max-height:22vh;overflow:hidden;font-size:14px;text-shadow:0 1px 2px #000;overflow-wrap:anywhere}
+#msg{width:100%;padding:6px;opacity:.85}
+#stick{position:fixed;left:20px;bottom:24px;width:120px;height:120px;border-radius:50%;background:#123a6b88;border:2px solid var(--sand);touch-action:none}
+#knob{position:absolute;left:36px;top:36px;width:44px;height:44px;border-radius:50%;background:var(--sand)}
+#pad{position:fixed;right:12px;bottom:20px;display:grid;grid-template-columns:repeat(2,72px);gap:8px}
+#pad button{height:58px;padding:4px}
+.touch{display:none}@media(pointer:coarse){.touch{display:block}#pad.touch{display:grid}}
+</style></head><body>
+<div id="login" class="panel"><h2>Uzbekistan Grand RP</h2>
+<input id="name" placeholder="Player name" maxlength="16" autocomplete="username">
+<input id="pass" type="password" placeholder="Password" maxlength="64" autocomplete="current-password">
+<button id="signin">Sign in</button><button id="signup">Create account</button><p id="error" role="alert"></p></div>
+<div id="hud" hidden>
+<div id="info"></div><button id="menuBtn">Menu</button>
+<div id="chat"><div id="log"></div><input id="msg" placeholder="Chat (Enter)" maxlength="140"></div>
+<div id="stick" class="touch"><div id="knob"></div></div>
+<div id="pad" class="touch"><button data-car>Car</button><button data-key="Space" id="jump">Jump</button><button data-key="ShiftLeft" id="run">Run</button><span></span>
+<button data-key="KeyA" class="drive">◀</button><button data-key="KeyD" class="drive">▶</button><button data-key="KeyS" class="drive">Brake</button><button data-key="KeyW" class="drive">Gas</button></div>
+</div>
+<div id="menu" class="panel" hidden><h3>Menu</h3>
+<label>Graphics <select id="quality"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+<p>WASD move, Shift run, Space jump, F or E car, mouse look, Esc menu</p>
+<button id="resume">Resume</button><button id="logout">Log out</button></div>
+<script src="/socket.io/socket.io.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module" src="game.js"></script>
+</body></html>
